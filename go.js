@@ -31,6 +31,7 @@
           $host: location.host,
           $pathname: location.pathname,
           $referrer: document.referrer || '$direct',
+          $referring_domain: document.referrer ? new URL(document.referrer).hostname : '$direct',
           $lib: 'bitratepro-go'
         }
       })], { type: 'text/plain' }));
