@@ -29,3 +29,4 @@ footer div { max-width: 1040px; margin: 0 auto; padding: 24px; display: flex; fl
   .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 12px; }
   .features { grid-template-columns: 1fr; }
 }
+.hero.get { grid-template-columns: 1fr; padding-top: 48px; }
