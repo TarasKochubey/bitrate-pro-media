@@ -49,6 +49,13 @@ a { color: inherit; }
 .doc-foot nav { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
 .doc-foot a { color: var(--paper); font-weight: 600; text-decoration-color: color-mix(in srgb, var(--paper) 34%, transparent); text-underline-offset: 0.2em; }
 @media (max-width: 47.99rem) { .doc-sheet { border-radius: 2rem 2rem 0 0; } }
+/* The narrowest phones (320 px): the brand and the button stay on one line each. */
+.doc-nav__brand, .doc-nav__cta { white-space: nowrap; }
+@media (max-width: 23.99rem) {
+  .doc-nav__bar { gap: 0.5rem; padding-left: 0.75rem; }
+  .doc-nav__brand { gap: 0.5rem; font-size: 1.125rem; }
+  .doc-nav__cta { padding-inline: 0.875rem; font-size: 0.875rem; }
+}
 
 /* Store-link pages (/ig, /yt, /get): one screen with the two store buttons. Phones are sent on by go.js. */
 .doc-nav__link { padding: 0.625rem 0.875rem; font-size: 0.9375rem; font-weight: 500; text-decoration-color: color-mix(in srgb, var(--paper) 34%, transparent); text-underline-offset: 0.25em; }

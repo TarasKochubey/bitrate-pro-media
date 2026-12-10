@@ -6,6 +6,10 @@
 //   site_section_viewed  {section, position}       a home page section reached the middle of the screen (once per page view)
 //   site_faq_opened      {question}                a question in "Questions before you download" was opened
 //   site_outbound_click  {target, placement}       a click on the email, Instagram or YouTube link
+//   site_calc_changed    {field, codec, resolution, fps, minutes, buffer, media_gb, storage_gb, media_units}
+//                                                  a setting of the web calculator was changed; the properties are the setup after it
+//   site_calc_link_copied                          "Copy a link to this setup" was pressed in the web calculator
+// "placement" is the section's id on the home page, and elsewhere the page's kind (calculator, answer, answers).
 // The store-link pages (/ig, /yt, /get) also send site_store_redirect from go.js.
 (function () {
   // Only the real site is measured, so local previews and copies of the files send nothing.
@@ -28,10 +32,12 @@
   var send = function (name, properties) {
     try { posthog.capture(name, properties, { send_instantly: true, transport: 'sendBeacon' }); } catch (error) { /* analytics must never break the page */ }
   };
-  // Where on the page something happened: the section's id on the home page, the page itself elsewhere.
+  // Where on the page something happened: the section's id on the home page, the page's kind elsewhere.
   var placement = function (element) {
     var section = element.closest('[data-8b-section]');
     if (section) return section.id;
+    var marked = element.closest('[data-placement]');
+    if (marked) return marked.getAttribute('data-placement');
     return document.body.classList.contains('get') ? 'store_link_page' : 'page';
   };
 
@@ -53,6 +59,10 @@
     var summary = item.querySelector('summary');
     send('site_faq_opened', { question: summary ? summary.textContent.trim() : '' });
   }, true);
+
+  // The web calculator (assets/calculator.js) reports each finished change and each copied link.
+  document.addEventListener('bitratepro:calc', function (event) { send('site_calc_changed', event.detail); });
+  document.addEventListener('bitratepro:calc-link', function () { send('site_calc_link_copied', {}); });
 
   // A section counts as viewed when it crosses the middle of the screen.
   var sections = [].slice.call(document.querySelectorAll('main [data-8b-section], footer[data-8b-section]'));

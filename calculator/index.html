@@ -1,0 +1,160 @@
+<!doctype html>
+<!-- Written by make_pages.py from the app's numbers; change the script, not this file. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video storage calculator: GB and cards for a shoot · Bitrate Pro</title>
+<meta name="description" content="Free video storage calculator: pick H.264 or H.265, 1080p, 4K or 6K, the frame rate and a length up to 2 hours, and see the gigabytes and the number of cards.">
+<meta name="theme-color" content="#1a1640">
+<link rel="canonical" href="https://bitratepro.com/calculator/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bitratepro.com/calculator/">
+<meta property="og:title" content="Video storage calculator: GB and cards for a shoot · Bitrate Pro">
+<meta property="og:description" content="Free video storage calculator: pick H.264 or H.265, 1080p, 4K or 6K, the frame rate and a length up to 2 hours, and see the gigabytes and the number of cards.">
+<meta property="og:image" content="https://bitratepro.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../icon.png">
+<link rel="apple-touch-icon" href="../icon.png">
+<link rel="preload" href="../assets/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/doc.css">
+<link rel="stylesheet" href="../assets/pages.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Bitrate Pro video storage calculator",
+ "url": "https://bitratepro.com/calculator/",
+ "description": "Free video storage calculator: pick H.264 or H.265, 1080p, 4K or 6K, the frame rate and a length up to 2 hours, and see the gigabytes and the number of cards.",
+ "applicationCategory": "MultimediaApplication",
+ "operatingSystem": "Any",
+ "browserRequirements": "Requires JavaScript",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Taras Kochubey"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Bitrate Pro",
+   "item": "https://bitratepro.com/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Video storage calculator",
+   "item": "https://bitratepro.com/calculator/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="doc-nav">
+  <nav class="doc-nav__bar" aria-label="Main">
+    <a class="doc-nav__brand" href="../" aria-label="Bitrate Pro, home page"><img src="../icon.png" alt="" width="28" height="28">Bitrate Pro</a>
+    <span class="doc-nav__links"><a class="doc-nav__link" href="../calculator/" aria-current="page">Calculator</a><a class="doc-nav__link" href="../storage/">Storage answers</a></span>
+    <a class="doc-nav__cta" href="#get">Get the app</a>
+  </nav>
+</header>
+<main data-placement="calculator">
+  <div class="doc-head">
+    <h1>Video storage calculator</h1>
+    <p>How many gigabytes a shoot will take, and how many cards to pack. Choose the codec, resolution, frame rate and length.</p>
+  </div>
+  <div class="doc-sheet doc-sheet--closed">
+    <div class="calc" id="calc">
+      <div class="calc__result">
+<div class="result" role="status" aria-live="polite">
+  <p class="result__label">Estimated storage</p>
+  <p class="result__total"><output id="calc-gb">27.00</output><span>GB</span></p>
+  <p class="result__buffer" id="calc-buffer" hidden><s id="calc-raw">27.00 GB</s><b id="calc-plus">+0% buffer</b></p>
+  <p class="result__fits" id="calc-fits">Fits on one 64 GB card</p>
+  <p class="result__setup" id="calc-setup">H.264 · 4K · 24 fps · 1 h</p>
+</div>
+      </div>
+      <div class="calc__fields">
+      <fieldset><legend>Codec</legend><div class="chips"><label class="chip"><input type="radio" name="codec" value="h264" checked><span>H.264</span></label><label class="chip"><input type="radio" name="codec" value="h265"><span>H.265</span></label></div></fieldset>
+      <fieldset><legend>Resolution</legend><div class="chips"><label class="chip"><input type="radio" name="res" value="1080p"><span>1080p</span></label><label class="chip"><input type="radio" name="res" value="4k" checked><span>4K (UHD)</span></label><label class="chip"><input type="radio" name="res" value="6k"><span>6K</span></label></div></fieldset>
+      <fieldset><legend>Frame rate</legend><div class="chips"><label class="chip"><input type="radio" name="fps" value="24" checked><span>24 fps</span></label><label class="chip"><input type="radio" name="fps" value="25"><span>25 fps</span></label><label class="chip"><input type="radio" name="fps" value="30"><span>30 fps</span></label><label class="chip"><input type="radio" name="fps" value="48"><span>48 fps</span></label><label class="chip"><input type="radio" name="fps" value="50"><span>50 fps</span></label><label class="chip"><input type="radio" name="fps" value="60"><span>60 fps</span></label><label class="chip"><input type="radio" name="fps" value="120"><span>120 fps</span></label></div></fieldset>
+      <div><label class="calc__name" for="calc-minutes">Duration<output id="calc-duration" for="calc-range calc-minutes">1 h</output></label><div class="calc__duration"><input type="range" id="calc-range" min="1" max="120" step="1" value="60" aria-label="Duration in minutes"><span class="calc__minutes"><input type="number" id="calc-minutes" min="1" max="120" step="1" value="60" inputmode="numeric">min</span></div></div>
+      <fieldset><legend>Safety buffer</legend><div class="chips"><label class="chip"><input type="radio" name="buffer" value="0" checked><span>None</span></label><label class="chip"><input type="radio" name="buffer" value="5"><span>+5%</span></label><label class="chip"><input type="radio" name="buffer" value="10"><span>+10%</span></label><label class="chip"><input type="radio" name="buffer" value="20"><span>+20%</span></label></div></fieldset>
+      <fieldset><legend>Media size</legend><div class="chips"><label class="chip"><input type="radio" name="media" value="64" checked><span>64 GB</span></label><label class="chip"><input type="radio" name="media" value="128"><span>128 GB</span></label><label class="chip"><input type="radio" name="media" value="256"><span>256 GB</span></label><label class="chip"><input type="radio" name="media" value="512"><span>512 GB</span></label><label class="chip"><input type="radio" name="media" value="1000"><span>1 TB</span></label><label class="chip"><input type="radio" name="media" value="2000"><span>2 TB</span></label></div></fieldset>
+      <p class="calc__extra"><span>Data rate: <b id="calc-rate">60 Mbps</b></span><button class="btn btn--quiet" type="button" id="calc-copy" hidden>Copy a link to this setup</button></p>
+      <noscript><p class="calc__note">The calculator needs JavaScript. The <a href="../storage/">storage answers</a> work without it.</p></noscript>
+      </div>
+    </div>
+    <article class="doc-body doc-body--wide">
+      <h2>How the number is worked out</h2>
+      <p>Every codec has a typical data rate for each resolution. The calculator takes that rate at 24 fps, scales it by your frame rate, multiplies it by the length of the shoot and adds the safety buffer. The total is divided by the size of your cards and rounded up to whole cards.</p>
+      <p><strong>Storage in GB = data rate in Mbps ÷ 8 × seconds ÷ 1,000</strong>, plus the buffer.</p>
+      <h2>The data rates it uses</h2>
+<div class="table-wrap"><table>
+<caption>At 24 fps. A higher frame rate raises the rate in proportion: 60 fps is 2.5 times 24 fps.</caption>
+<thead><tr><th scope="col">Codec and resolution</th><th scope="col">Data rate</th><th scope="col">One hour</th></tr></thead>
+<tbody>
+<tr><th scope="row">H.264, 1080p</th><td class="num">20 Mbps</td><td class="num">9.00 GB</td></tr>
+<tr><th scope="row">H.264, 4K</th><td class="num">60 Mbps</td><td class="num">27.00 GB</td></tr>
+<tr><th scope="row">H.264, 6K</th><td class="num">120 Mbps</td><td class="num">54.00 GB</td></tr>
+<tr><th scope="row">H.265, 1080p</th><td class="num">12 Mbps</td><td class="num">5.40 GB</td></tr>
+<tr><th scope="row">H.265, 4K</th><td class="num">35 Mbps</td><td class="num">15.75 GB</td></tr>
+<tr><th scope="row">H.265, 6K</th><td class="num">70 Mbps</td><td class="num">31.50 GB</td></tr>
+</tbody>
+</table></div>
+<p>These are estimates. The calculator uses one typical data rate for each codec and resolution and scales it by the frame rate. Real files vary with the camera, its quality setting and the scene: H.264 and H.265 spend more data on movement and fine detail and less on a still, plain frame. For a closer number, look up the bit rate in your camera’s menu or manual, and keep a safety buffer.</p>
+<p>Sizes are decimal, as on card labels: 1 GB is 1,000 MB. A computer that counts in binary units shows the same files as a slightly smaller number.</p>
+      <h2>Answers to common questions</h2>
+<ul class="answers answers--grid">
+<li><a href="../storage/hour-h264-1080p-1h/"><b>How much does 1 hour of 1080p H.264 really take?</b><span><strong>9.00 GB</strong> · Fits on one 64 GB card</span></a></li>
+<li><a href="../storage/hour-h264-1080p60-1h/"><b>How much space does 1 hour of 1080p 60 fps take?</b><span><strong>22.50 GB</strong> · Fits on one 64 GB card</span></a></li>
+<li><a href="../storage/slowmo-h264-1080p-120fps-10min/"><b>10 minutes at 120 fps in 1080p H.264: how big is it?</b><span><strong>7.50 GB</strong> · Fits on one 64 GB card</span></a></li>
+<li><a href="../storage/ceremony-h264-4k-45min/"><b>A <span class="nb">45-minute</span> ceremony in 4K H.264: how much storage?</b><span><strong>24.30 GB</strong> · Fits on one 64 GB card</span></a></li>
+<li><a href="../storage/hour-h264-4k-1h/"><b>How much storage for 1 hour of 4K H.264?</b><span><strong>27.00 GB</strong> · Fits on one 64 GB card</span></a></li>
+<li><a href="../storage/two-hours-h264-4k-2h/"><b>Does a <span class="nb">2-hour</span> shoot in 4K H.264 fit on one 64 GB card?</b><span><strong>59.40 GB</strong> · Fits on one 64 GB card</span></a></li>
+</ul>
+      <p><a href="../storage/">All storage answers</a></p>
+      <h2>What the app adds</h2>
+      <ul>
+        <li>Presets for ARRI, RED, Sony, Blackmagic and DJI cameras that set the codec, resolution and frame rate in one tap.</li>
+        <li>More codecs: DNxHD 145, ProRes 422 and ProRes 422 HQ.</li>
+        <li>Transfer time: how long the offload takes over USB 3.0, CFexpress, Thunderbolt or gigabit LAN.</li>
+        <li>Two codecs side by side: bitrate, storage per hour and a quality rating.</li>
+        <li>It works without a signal, and your own presets stay on your device.</li>
+        <li>Pro, a one-time purchase, adds Reverse Mode (how many minutes fit on a card), ProRes 4444, ProRes RAW, ProRes RAW HQ and 8K RAW, and 8K.</li>
+      </ul>
+    </article>
+  </div>
+  <section class="get-app" id="get" aria-labelledby="get-title">
+    <h2 id="get-title">The same calculator, in your pocket.</h2>
+    <p>Bitrate Pro for iPhone, iPad and Android adds camera presets, more codecs and offload time, and works with or without a signal.</p>
+    <div class="get-stores">
+      <a class="get-btn" href="https://apps.apple.com/app/apple-store/id6758623377?pt=126949354&amp;ct=web-calculator&amp;mt=8">Download on the App Store</a>
+      <a class="get-btn get-btn--alt" href="https://play.google.com/store/apps/details?id=com.taraskochubey.bitratepro&amp;referrer=utm_source%3Dweb%26utm_medium%3Dsite%26utm_campaign%3Dweb-calculator">Get it on Google Play</a>
+    </div>
+    <p class="get-note">Free to use. Pro is an optional one-time purchase.</p>
+  </section>
+</main>
+<footer class="doc-foot"><div>
+  <span>© Taras Kochubey</span>
+  <nav aria-label="Footer"><a href="../">Home</a><a href="../calculator/">Calculator</a><a href="../storage/">Storage answers</a><a href="../privacy.html">Privacy Policy</a><a href="mailto:bitrateprovideostorage@gmail.com">bitrateprovideostorage@gmail.com</a></nav>
+</div></footer>
+<script type="application/json" id="calc-data">{"codecs":[{"name":"H.264","slug":"h264","mbps":{"1080p":20.0,"4K (UHD)":60.0,"6K":120.0}},{"name":"H.265","slug":"h265","mbps":{"1080p":12.0,"4K (UHD)":35.0,"6K":70.0}}],"resolutions":[{"name":"1080p","slug":"1080p","short":"1080p"},{"name":"4K (UHD)","slug":"4k","short":"4K"},{"name":"6K","slug":"6k","short":"6K"}],"fps":[24,25,30,48,50,60,120],"buffers":[0,5,10,20],"media":[64,128,256,512,1000,2000],"minMinutes":1,"maxMinutes":120,"defaults":{"codec":"h264","res":"4k","fps":24,"minutes":60,"buffer":0,"media":64}}</script>
+<script src="../assets/storage-math.js" defer></script>
+<script src="../assets/calculator.js" defer></script>
+<script src="../assets/analytics.js" defer></script>
+</body>
+</html>
