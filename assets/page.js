@@ -240,7 +240,7 @@ document.addEventListener('animationstart', scan, true);
 /* scene-script:listen */
 try {
 motionKit.scene('listen', () => {
-  const root = document.getElementById('listen');
+  const root = document.getElementById('how');
   const voice = root.querySelector('.listen__panel--voice');
   const read = root.querySelector('.listen__panel--read');
   const voiceTrack = root.querySelector('.listen__track--voice');
@@ -277,7 +277,7 @@ motionKit.scene('listen', () => {
 /* scene-script:calls */
 try {
 motionKit.scene('calls', () => {
-  const root = document.getElementById('calls');
+  const root = document.getElementById('features');
   const list = root.querySelector('.calls__list');
   const items = [...list.children];
   const first = items[0], last = items[items.length - 1];
@@ -291,7 +291,7 @@ motionKit.scene('calls', () => {
 /* scene-script:tune */
 try {
 motionKit.scene('tune', () => {
-  const root = document.getElementById('tune');
+  const root = document.getElementById('try');
   const stage = root.querySelector('.tune__stage');
   const thumbs = [...root.querySelectorAll('.tune__slider > .tune__thumb')];
   const offset = (element, stop) => {
@@ -300,7 +300,7 @@ motionKit.scene('tune', () => {
     return { x, y };
   };
   const order = [...document.querySelectorAll('[data-8b-section]')].filter(section => section.getAttribute('data-8b-section') !== 'navigation');
-  const calls = order[order.indexOf(root) - 1]?.id === 'calls' ? order[order.indexOf(root) - 1] : null;
+  const calls = order[order.indexOf(root) - 1]?.id === 'features' ? order[order.indexOf(root) - 1] : null;
   const aside = calls?.querySelector('.calls__aside');
   const sticky = calls?.querySelector('.calls__sticky');
   const screen = calls?.querySelector('.phone__screen');
@@ -331,7 +331,7 @@ motionKit.scene('tune', () => {
 /* scene-script:rooms */
 try {
 motionKit.scene('rooms', () => {
-  const root = document.getElementById('rooms');
+  const root = document.getElementById('examples');
   const track = root.querySelector('.rooms__track');
   const places = [...track.querySelectorAll('.rooms__place')];
   const wide = matchMedia('(min-width: 48rem)');
