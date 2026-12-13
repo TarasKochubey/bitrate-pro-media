@@ -5,13 +5,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Video storage calculator: GB and cards for a shoot · Bitrate Pro</title>
-<meta name="description" content="Free video storage calculator: pick H.264 or H.265, 1080p, 4K or 6K, the frame rate and a length up to 2 hours, and see the gigabytes and the number of cards.">
+<meta name="description" content="Free video storage calculator: pick H.264, H.265, ProRes 422 or ProRes 422 HQ, 1080p, 4K or 6K, the frame rate and a length up to 10 hours, and see the gigabytes and the number of cards.">
 <meta name="theme-color" content="#1a1640">
 <link rel="canonical" href="https://bitratepro.com/calculator/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://bitratepro.com/calculator/">
 <meta property="og:title" content="Video storage calculator: GB and cards for a shoot · Bitrate Pro">
-<meta property="og:description" content="Free video storage calculator: pick H.264 or H.265, 1080p, 4K or 6K, the frame rate and a length up to 2 hours, and see the gigabytes and the number of cards.">
+<meta property="og:description" content="Free video storage calculator: pick H.264, H.265, ProRes 422 or ProRes 422 HQ, 1080p, 4K or 6K, the frame rate and a length up to 10 hours, and see the gigabytes and the number of cards.">
 <meta property="og:image" content="https://bitratepro.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
  "@type": "WebApplication",
  "name": "Bitrate Pro video storage calculator",
  "url": "https://bitratepro.com/calculator/",
- "description": "Free video storage calculator: pick H.264 or H.265, 1080p, 4K or 6K, the frame rate and a length up to 2 hours, and see the gigabytes and the number of cards.",
+ "description": "Free video storage calculator: pick H.264, H.265, ProRes 422 or ProRes 422 HQ, 1080p, 4K or 6K, the frame rate and a length up to 10 hours, and see the gigabytes and the number of cards.",
  "applicationCategory": "MultimediaApplication",
  "operatingSystem": "Any",
  "browserRequirements": "Requires JavaScript",
@@ -88,10 +88,10 @@
 </div>
       </div>
       <div class="calc__fields">
-      <fieldset><legend>Codec</legend><div class="chips"><label class="chip"><input type="radio" name="codec" value="h264" checked><span>H.264</span></label><label class="chip"><input type="radio" name="codec" value="h265"><span>H.265</span></label></div></fieldset>
+      <fieldset><legend>Codec</legend><div class="chips"><label class="chip"><input type="radio" name="codec" value="h264" checked><span>H.264</span></label><label class="chip"><input type="radio" name="codec" value="h265"><span>H.265</span></label><label class="chip"><input type="radio" name="codec" value="prores422"><span>ProRes 422</span></label><label class="chip"><input type="radio" name="codec" value="prores422hq"><span>ProRes 422 HQ</span></label></div></fieldset>
       <fieldset><legend>Resolution</legend><div class="chips"><label class="chip"><input type="radio" name="res" value="1080p"><span>1080p</span></label><label class="chip"><input type="radio" name="res" value="4k" checked><span>4K (UHD)</span></label><label class="chip"><input type="radio" name="res" value="6k"><span>6K</span></label></div></fieldset>
       <fieldset><legend>Frame rate</legend><div class="chips"><label class="chip"><input type="radio" name="fps" value="24" checked><span>24 fps</span></label><label class="chip"><input type="radio" name="fps" value="25"><span>25 fps</span></label><label class="chip"><input type="radio" name="fps" value="30"><span>30 fps</span></label><label class="chip"><input type="radio" name="fps" value="48"><span>48 fps</span></label><label class="chip"><input type="radio" name="fps" value="50"><span>50 fps</span></label><label class="chip"><input type="radio" name="fps" value="60"><span>60 fps</span></label><label class="chip"><input type="radio" name="fps" value="120"><span>120 fps</span></label></div></fieldset>
-      <div><label class="calc__name" for="calc-minutes">Duration<output id="calc-duration" for="calc-range calc-minutes">1 h</output></label><div class="calc__duration"><input type="range" id="calc-range" min="1" max="120" step="1" value="60" aria-label="Duration in minutes"><span class="calc__minutes"><input type="number" id="calc-minutes" min="1" max="120" step="1" value="60" inputmode="numeric">min</span></div></div>
+      <div><label class="calc__name" for="calc-minutes">Duration<output id="calc-duration" for="calc-range calc-minutes">1 h</output></label><div class="calc__duration"><input type="range" id="calc-range" min="1" max="600" step="1" value="60" aria-label="Duration in minutes"><span class="calc__minutes"><input type="number" id="calc-minutes" min="1" max="600" step="1" value="60" inputmode="numeric">min</span></div></div>
       <fieldset><legend>Safety buffer</legend><div class="chips"><label class="chip"><input type="radio" name="buffer" value="0" checked><span>None</span></label><label class="chip"><input type="radio" name="buffer" value="5"><span>+5%</span></label><label class="chip"><input type="radio" name="buffer" value="10"><span>+10%</span></label><label class="chip"><input type="radio" name="buffer" value="20"><span>+20%</span></label></div></fieldset>
       <fieldset><legend>Media size</legend><div class="chips"><label class="chip"><input type="radio" name="media" value="64" checked><span>64 GB</span></label><label class="chip"><input type="radio" name="media" value="128"><span>128 GB</span></label><label class="chip"><input type="radio" name="media" value="256"><span>256 GB</span></label><label class="chip"><input type="radio" name="media" value="512"><span>512 GB</span></label><label class="chip"><input type="radio" name="media" value="1000"><span>1 TB</span></label><label class="chip"><input type="radio" name="media" value="2000"><span>2 TB</span></label></div></fieldset>
       <p class="calc__extra"><span>Data rate: <b id="calc-rate">60 Mbps</b></span><button class="btn btn--quiet" type="button" id="calc-copy" hidden>Copy a link to this setup</button></p>
@@ -113,6 +113,12 @@
 <tr><th scope="row">H.265, 1080p</th><td class="num">12 Mbps</td><td class="num">5.40 GB</td></tr>
 <tr><th scope="row">H.265, 4K</th><td class="num">35 Mbps</td><td class="num">15.75 GB</td></tr>
 <tr><th scope="row">H.265, 6K</th><td class="num">70 Mbps</td><td class="num">31.50 GB</td></tr>
+<tr><th scope="row">ProRes 422, 1080p</th><td class="num">117 Mbps</td><td class="num">52.65 GB</td></tr>
+<tr><th scope="row">ProRes 422, 4K</th><td class="num">471 Mbps</td><td class="num">211.95 GB</td></tr>
+<tr><th scope="row">ProRes 422, 6K</th><td class="num">1,100 Mbps</td><td class="num">495.00 GB</td></tr>
+<tr><th scope="row">ProRes 422 HQ, 1080p</th><td class="num">176 Mbps</td><td class="num">79.20 GB</td></tr>
+<tr><th scope="row">ProRes 422 HQ, 4K</th><td class="num">707 Mbps</td><td class="num">318.15 GB</td></tr>
+<tr><th scope="row">ProRes 422 HQ, 6K</th><td class="num">1,650 Mbps</td><td class="num">742.50 GB</td></tr>
 </tbody>
 </table></div>
 <p>These are estimates. The calculator uses one typical data rate for each codec and resolution and scales it by the frame rate. Real files vary with the camera, its quality setting and the scene: H.264 and H.265 spend more data on movement and fine detail and less on a still, plain frame. For a closer number, look up the bit rate in your camera’s menu or manual, and keep a safety buffer.</p>
@@ -130,7 +136,7 @@
       <h2>What the app adds</h2>
       <ul>
         <li>Presets for ARRI, RED, Sony, Blackmagic and DJI cameras that set the codec, resolution and frame rate in one tap.</li>
-        <li>More codecs: DNxHD 145, ProRes 422 and ProRes 422 HQ.</li>
+        <li>More codecs: DNxHD 145.</li>
         <li>Transfer time: how long the offload takes over USB 3.0, CFexpress, Thunderbolt or gigabit LAN.</li>
         <li>Two codecs side by side: bitrate, storage per hour and a quality rating.</li>
         <li>It works without a signal, and your own presets stay on your device.</li>
@@ -152,7 +158,7 @@
   <span>© Taras Kochubey</span>
   <nav aria-label="Footer"><a href="../">Home</a><a href="../calculator/">Calculator</a><a href="../storage/">Storage answers</a><a href="../privacy">Privacy Policy</a><a href="mailto:bitrateprovideostorage@gmail.com">bitrateprovideostorage@gmail.com</a></nav>
 </div></footer>
-<script type="application/json" id="calc-data">{"codecs":[{"name":"H.264","slug":"h264","mbps":{"1080p":20.0,"4K (UHD)":60.0,"6K":120.0}},{"name":"H.265","slug":"h265","mbps":{"1080p":12.0,"4K (UHD)":35.0,"6K":70.0}}],"resolutions":[{"name":"1080p","slug":"1080p","short":"1080p"},{"name":"4K (UHD)","slug":"4k","short":"4K"},{"name":"6K","slug":"6k","short":"6K"}],"fps":[24,25,30,48,50,60,120],"buffers":[0,5,10,20],"media":[64,128,256,512,1000,2000],"minMinutes":1,"maxMinutes":120,"defaults":{"codec":"h264","res":"4k","fps":24,"minutes":60,"buffer":0,"media":64}}</script>
+<script type="application/json" id="calc-data">{"codecs":[{"name":"H.264","slug":"h264","mbps":{"1080p":20.0,"4K (UHD)":60.0,"6K":120.0}},{"name":"H.265","slug":"h265","mbps":{"1080p":12.0,"4K (UHD)":35.0,"6K":70.0}},{"name":"ProRes 422","slug":"prores422","mbps":{"1080p":117.0,"4K (UHD)":471.0,"6K":1100.0}},{"name":"ProRes 422 HQ","slug":"prores422hq","mbps":{"1080p":176.0,"4K (UHD)":707.0,"6K":1650.0}}],"resolutions":[{"name":"1080p","slug":"1080p","short":"1080p"},{"name":"4K (UHD)","slug":"4k","short":"4K"},{"name":"6K","slug":"6k","short":"6K"}],"fps":[24,25,30,48,50,60,120],"buffers":[0,5,10,20],"media":[64,128,256,512,1000,2000],"minMinutes":1,"maxMinutes":600,"defaults":{"codec":"h264","res":"4k","fps":24,"minutes":60,"buffer":0,"media":64}}</script>
 <script src="../assets/storage-math.js" defer></script>
 <script src="../assets/calculator.js" defer></script>
 <script src="../assets/analytics.js" defer></script>
